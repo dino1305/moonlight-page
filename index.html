@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Are you GU?</title>
+
+<style>
+/* ===== BACKGROUND (LOCKED AS GIVEN PROMPT) ===== */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+
+  background: radial-gradient(
+    circle at center,
+    #fce4ec 0%,
+    #e1bee7 45%,
+    #ce93d8 100%
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== SPARKLES ===== */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ===== GLASS BOX ===== */
+.text-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 30px;
+  width: 320px;
+  text-align: center;
+  color: #4a4a4a;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+
+/* QUESTION */
+.question {
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* BUTTONS */
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #4CAF50;
+  color: white;
+}
+
+.no {
+  background: #f44336;
+  color: white;
+  position: absolute;
+}
+
+/* RESULT */
+#result {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+/* IMAGE */
+#giftImg {
+  display: none;
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  opacity: 0.9;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="text-box">
+  <h2 class="question">ARE YOU GU?</h2>
+
+  <button class="yes" onclick="yesClick()">Yes</button>
+  <button class="no" id="noBtn">No</button>
+
+  <p id="result"></p>
+
+  <img id="giftImg" src="gift.jpg" alt="Gift">
+</div>
+
+<script>
+/* ===== CREATE SPARKLES ===== */
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.animationDuration = 2 + Math.random() * 3 + "s";
+  s.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(s);
+}
+
+/* ===== NO BUTTON CLICK LOGIC ===== */
+const noBtn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+
+let noClickCount = 0;
+let moveStage = 0;
+let originalPos = { left: "0px", top: "0px" };
+
+window.onload = () => {
+  originalPos.left = noBtn.offsetLeft + "px";
+  originalPos.top = noBtn.offsetTop + "px";
+};
+
+/* CLICK = TEXT + POSITION CHANGE */
+noBtn.addEventListener("click", () => {
+  noClickCount++;
+
+  // TEXT FLOW
+  if (noClickCount === 1) {
+    result.innerHTML = "😏 tu h";
+  } else if (noClickCount === 2) {
+    result.innerHTML = "🥺 maan ja na";
+  } else {
+    result.innerHTML = "🎁 yes click kar gift mile ga";
+  }
+
+  moveNo();
+});
+
+function moveNo() {
+  const box = document.querySelector(".text-box");
+  const maxX = box.clientWidth - noBtn.offsetWidth;
+
+  if (moveStage === 0) {
+    noBtn.style.left = "0px";
+    noBtn.style.top = "0px";
+    moveStage = 1;
+  } else if (moveStage === 1) {
+    noBtn.style.left = maxX + "px";
+    noBtn.style.top = "0px";
+    moveStage = 2;
+  } else {
+    noBtn.style.left = originalPos.left;
+    noBtn.style.top = originalPos.top;
+    moveStage = 0;
+  }
+}
+
+/* ===== YES CLICK ===== */
+function yesClick() {
+  result.innerHTML = "💖 Surprise for you 😍";
+  document.getElementById("giftImg").style.display = "block";
+  launchConfetti();
+}
+
+/* ===== CONFETTI ===== */
+function launchConfetti() {
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.backgroundColor =
+      `hsl(${Math.random() * 360},100%,70%)`;
+    c.style.animationDuration = 2 + Math.random() * 2 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
+
